@@ -7,3 +7,7 @@ def home(request):
 
 def about(request):
     return HttpResponse("<h1>About FoodBridge</h1><p>FoodBridge connects food donors with sites that need meals.</p>")
+
+
+def detail(request, item_id):
+    return HttpResponse(f"Item number {item_id}")
