@@ -1,4 +1,4 @@
-from django.http import HttpResponse
+from django.http import HttpResponse, Http404
 
 
 def home(request):
@@ -10,4 +10,6 @@ def about(request):
 
 
 def detail(request, item_id):
+    if item_id > 100:
+        raise Http404("Item not found")
     return HttpResponse(f"Item number {item_id}")
